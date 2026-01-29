@@ -1,14 +1,16 @@
-use bevy::prelude::*;
+use bevy::{anti_alias::fxaa::Fxaa, core_pipeline::prepass::DepthPrepass, prelude::*};
 
 mod months;
 mod navigation;
 mod places;
+mod satelite_projection;
 mod ui;
 mod wireframes;
 
 use months::MonthsPlugin;
 use navigation::{InteractiveViaCursor, NavigationPlugin};
 use places::PlacesPlugin;
+use satelite_projection::SateliteProjectionPlugin;
 use ui::UiPlugin;
 use wireframes::CustomWireframePlugin;
 
@@ -23,6 +25,7 @@ fn main() {
         MeshPickingPlugin,
         NavigationPlugin,
         MonthsPlugin,
+        SateliteProjectionPlugin,
         #[cfg(not(target_arch = "wasm32"))]
         CustomWireframePlugin,
         PlacesPlugin,
@@ -70,6 +73,9 @@ fn setup(
 
     commands.spawn((
         Camera3d::default(),
+        DepthPrepass,
+        Msaa::Off,
+        Fxaa::default(),
         Transform::from_xyz(0., 0., 2.0).looking_at(Vec3::new(0., 0., 0.), Vec3::Y),
     ));
 }
